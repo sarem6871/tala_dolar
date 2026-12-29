@@ -3,99 +3,154 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>طلا - دلار | قیمت روز</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلا دلار | قیمت روز بازار</title>
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;
-background:#101522;
-color:#fff;
-font-family:Tahoma,sans-serif;
-padding:20px;
+  margin:0;
+  background:#101522;
+  color:#fff;
+  font-family:Tahoma,sans-serif;
+  padding:20px;
 }
-header{text-align:center;padding:25px 0}
-h1{color:#22d3a0;font-size:30px}
-header p{color:#aab3c5}
-h2{font-size:19px;margin-top:30px}
+header{text-align:center;padding:22px 0}
+h1{color:#22d3a0;font-size:30px;margin:0 0 12px}
+header p{color:#aab3c5;font-size:14px}
+h2{font-size:19px;margin:28px 0 14px}
 .card{
-background:#1b2638;
-border:1px solid #29384d;
-padding:20px;
-margin:12px 0;
-border-radius:14px;
-display:flex;
-justify-content:space-between;
-align-items:center;
+  background:#1b2638;
+  border:1px solid #29384d;
+  padding:18px;
+  margin:12px 0;
+  border-radius:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
 }
 .name{font-size:15px}
-.value{color:#20d6a0;font-size:14px}
-small{color:#8995a8}
+.value{color:#22d3a0;font-size:15px;font-weight:bold;text-align:left}
+small{color:#8995a8;font-size:11px}
 footer{
-text-align:center;
-color:#8995a8;
-margin-top:35px;
-font-size:12px;
+  text-align:center;
+  color:#8995a8;
+  margin-top:30px;
+  font-size:12px;
+  line-height:2;
 }
+#status{color:#f5c76b;text-align:center;font-size:12px}
 </style>
 </head>
 <body>
 
 <header>
-<h1>طلا - دلار</h1>
-<p>قیمت روز بازار ارز و طلا</p>
-<small>قیمت‌ها پس از اتصال منبع اطلاعات نمایش داده می‌شوند</small>
+  <h1>طلا دلار</h1>
+  <p>قیمت روز بازار ارز و طلا</p>
+  <small>تمام قیمت‌ها به ریال هستند</small>
 </header>
 
+<p id="status">در حال دریافت قیمت‌ها...</p>
+
 <h2>💵 قیمت ارز</h2>
-
-<div class="card">
-<span class="name">دلار آمریکا</span>
-<span class="value">در انتظار داده</span>
-</div>
-
-<div class="card">
-<span class="name">یورو</span>
-<span class="value">در انتظار داده</span>
-</div>
-
-<div class="card">
-<span class="name">پوند انگلیس</span>
-<span class="value">در انتظار داده</span>
-</div>
+<div class="card"><span class="name">دلار آمریکا</span><span class="value" id="USD_IRR_FREE">—</span></div>
+<div class="card"><span class="name">یورو</span><span class="value" id="EUR_IRR_FREE">—</span></div>
+<div class="card"><span class="name">پوند انگلیس</span><span class="value" id="GBP_IRR_FREE">—</span></div>
 
 <h2>🪙 قیمت طلا</h2>
-
-<div class="card">
-<span class="name">طلای ۱۸ عیار</span>
-<span class="value">در انتظار داده</span>
-</div>
-
-<div class="card">
-<span class="name">طلای ۲۴ عیار</span>
-<span class="value">در انتظار داده</span>
-</div>
+<div class="card"><span class="name">طلای ۱۸ عیار</span><span class="value" id="GOLD_18K_IRR">—</span></div>
+<div class="card"><span class="name">طلای ۲۴ عیار</span><span class="value" id="GOLD_24K_IRR">—</span></div>
+<div class="card"><span class="name">مثقال طلا</span><span class="value" id="GOLD_MESGHAL_IRR">—</span></div>
 
 <h2>🪙 قیمت سکه</h2>
-
-<div class="card">
-<span class="name">سکه امامی</span>
-<span class="value">در انتظار داده</span>
-</div>
-
-<div class="card">
-<span class="name">نیم سکه</span>
-<span class="value">در انتظار داده</span>
-</div>
-
-<div class="card">
-<span class="name">ربع سکه</span>
-<span class="value">در انتظار داده</span>
-</div>
+<div class="card"><span class="name">سکه امامی</span><span class="value" id="COIN_EMAMI_IRR">—</span></div>
+<div class="card"><span class="name">سکه بهار آزادی</span><span class="value" id="COIN_BAHAR_IRR">—</span></div>
+<div class="card"><span class="name">نیم سکه</span><span class="value" id="COIN_HALF_IRR">—</span></div>
+<div class="card"><span class="name">ربع سکه</span><span class="value" id="COIN_QUARTER_IRR">—</span></div>
+<div class="card"><span class="name">سکه گرمی</span><span class="value" id="COIN_GRAMI_IRR">—</span></div>
 
 <footer>
-طلا - دلار | مرجع قیمت روز بازار
+  <div id="updated">زمان به‌روزرسانی: در انتظار دریافت</div>
+  <div>منبع داده: Iran Market Data</div>
+  <div>قیمت‌ها ممکن است با بازار تفاوت داشته باشند.</div>
 </footer>
+
+<script>
+const API =
+"https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/latest.json";
+
+const symbols = [
+"USD_IRR_FREE",
+"EUR_IRR_FREE",
+"GBP_IRR_FREE",
+"GOLD_18K_IRR",
+"GOLD_24K_IRR",
+"GOLD_MESGHAL_IRR",
+"COIN_EMAMI_IRR",
+"COIN_BAHAR_IRR",
+"COIN_HALF_IRR",
+"COIN_QUARTER_IRR",
+"COIN_GRAMI_IRR"
+];
+
+async function loadPrices(){
+  const status = document.getElementById("status");
+
+  try{
+    const response = await fetch(API + "?t=" + Date.now());
+
+    if(!response.ok) throw new Error("خطا در دریافت اطلاعات");
+
+    const result = await response.json();
+    const categories = result.data.categories;
+    const rows = Object.values(categories).flat();
+
+    const prices = new Map(
+      rows.map(row => [row.symbol, row])
+    );
+
+    let found = 0;
+
+    symbols.forEach(symbol => {
+      const row = prices.get(symbol);
+      const element = document.getElementById(symbol);
+
+      if(!row || !element) return;
+
+      if(row.price === null || row.price === undefined){
+        element.textContent = "ناموجود";
+        return;
+      }
+
+      element.textContent =
+        Number(row.price).toLocaleString("fa-IR") + " ریال";
+
+      if(row.stale){
+        element.textContent += " (قدیمی)";
+      }
+
+      found++;
+    });
+
+    if(found === 0) throw new Error("قیمتی دریافت نشد");
+
+    const generated = result.data.generated_at_jalali;
+
+    document.getElementById("updated").textContent =
+      "آخرین به‌روزرسانی داده: " + (generated || "نامشخص");
+
+    status.textContent =
+      "قیمت‌ها دریافت شدند؛ تعداد موارد: " + found;
+
+  }catch(error){
+    status.textContent =
+      "دریافت قیمت ناموفق بود. اتصال اینترنت را بررسی کنید.";
+  }
+}
+
+loadPrices();
+setInterval(loadPrices, 30 * 60 * 1000);
+</script>
 
 </body>
 </html>
