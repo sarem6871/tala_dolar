@@ -1,0 +1,13 @@
+{
+  "background_color": "#101522",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "طلا و دلار",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "TalaDolar",
+  "start_url": "/",
+  "theme_color": "#1f2a3d",
+  "id": "tala-dolar",
+  "description": "نمایش قیمت روز طلا، سکه، دلار و ارز به زبان فارسی"
+}
