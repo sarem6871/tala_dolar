@@ -4,9 +4,9 @@
   "display": "standalone",
   "name": "طلا و دلار",
   "orientation": "any",
-  "scope": "/",
+  "scope": "/tala_dolar/",
   "short_name": "TalaDolar",
-  "start_url": "/",
+  "start_url": "/tala_dolar/",
   "theme_color": "#1f2a3d",
   "id": "tala-dolar",
   "description": "نمایش قیمت روز طلا، سکه، دلار و ارز به زبان فارسی"
